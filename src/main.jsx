@@ -82,7 +82,16 @@ const router = createBrowserRouter([
   {
     path: '/app2',
     element: <App></App>
+  },
+   
+
+  // 404 status dekha no jodi path khuje na pai then
+  {
+    path: '*',
+    element: <h3>Not Found: 404 Status</h3>
   }
+
+
 
 ]);
 

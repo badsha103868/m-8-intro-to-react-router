@@ -1,10 +1,18 @@
 import React from 'react';
-import { useLoaderData } from 'react-router';
+import { useLoaderData, useNavigate } from 'react-router';
 
 const PostDetails = () => {
   const post = useLoaderData()
   console.log(post)
   const {title,body} = post;
+
+  //  useNavigate
+  const navigate = useNavigate();
+
+  //  ata aro ak vabe kora jai sheta holo onclick ar modde direct funcition likhe -1 dite hobe navigate ar modde
+  // const handleNavigate =() =>{
+  //   navigate('/posts')
+  // }
   
   
     const postStyle = {
@@ -20,6 +28,7 @@ const PostDetails = () => {
       <h3>Post Details Here</h3>
       <h2> {title}</h2>
       <p> {body}</p>
+      <button onClick={() => navigate(-1)}>Go Back</button>
     </div>
   );
 };
